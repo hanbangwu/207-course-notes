@@ -1,3 +1,5 @@
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -28,6 +30,16 @@ public class CounterPanel extends JPanel {
   public CounterPanel() {
     add(label);
     add(button);
+
+    button.addActionListener(
+      new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+          count += 1;
+          label.setText("Count: " + count);
+        }
+      }
+    );
     // TODO: add an action listener to `button` (see Chapter 4.3:
     //       button.addActionListener(...)). When the button is clicked, its
     //       actionPerformed should increment `count` and then call
@@ -54,13 +66,12 @@ public class CounterPanel extends JPanel {
 
   /** Shows the panel in a window so you can click the button yourself. */
   public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Counter");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(new CounterPanel());
-          frame.pack();
-          frame.setVisible(true);
-        });
+    SwingUtilities.invokeLater(() -> {
+      JFrame frame = new JFrame("Counter");
+      frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      frame.setContentPane(new CounterPanel());
+      frame.pack();
+      frame.setVisible(true);
+    });
   }
 }
