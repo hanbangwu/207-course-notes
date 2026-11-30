@@ -20,6 +20,7 @@ public class MyHashing {
   /** Creates a MyHashing whose seed starts at 0. */
   public MyHashing() {
     // TODO: this constructor takes no arguments; leave the seed at its default.
+    this.seed = 0;
   }
 
   /**
@@ -28,7 +29,7 @@ public class MyHashing {
    * @param seed the initial seed value
    */
   public MyHashing(int seed) {
-    // TODO: store the parameter in this object's seed field.
+    this.seed = seed;
   }
 
   /**
@@ -38,8 +39,10 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    // TODO
-    return 0;
+    int oldSeed = this.seed;
+    int newSeed = value;
+    this.seed = newSeed;
+    return oldSeed;
   }
 
   /**
@@ -51,8 +54,10 @@ public class MyHashing {
    * @return (previous seed + value) % MODULO
    */
   public int hash(char value) {
-    // TODO
-    return 0;
+    int oldSeed = this.seed;
+    int newSeed = Character.hashCode(value);
+    this.seed = newSeed;
+    return (oldSeed + newSeed) % this.MODULO;
   }
 
   /**
@@ -64,7 +69,11 @@ public class MyHashing {
    * @return the sum of the characters' numeric codes
    */
   public static int hash(String value) {
-    // TODO: String.toCharArray() may help.
-    return 0;
+    char[] valueCharArray = value.toCharArray();
+    int sum = 0;
+    for (char character : valueCharArray) {
+      sum += Character.hashCode(character);
+    }
+    return sum;
   }
 }
