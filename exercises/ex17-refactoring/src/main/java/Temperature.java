@@ -41,7 +41,7 @@ public class Temperature {
    * @return degrees Fahrenheit
    */
   public double getFahrenheit() {
-    return celsius * 9 / 5 + 32;
+    return (celsius * 9) / 5 + 32;
   }
 
   /**
@@ -51,8 +51,7 @@ public class Temperature {
    * @return a Temperature representing that value
    */
   public static Temperature fromCelsius(double celsius) {
-    // TODO: return a Temperature for this Celsius value.
-    return null;
+    return new Temperature(celsius);
   }
 
   /**
@@ -63,8 +62,7 @@ public class Temperature {
    * @return a Temperature representing that value
    */
   public static Temperature fromFahrenheit(double fahrenheit) {
-    // TODO: convert Fahrenheit to Celsius, (fahrenheit - 32) * 5 / 9, and return
-    //       a Temperature for it.
-    return null;
+    double temperatureInCelsius = ((fahrenheit - 32) * 5) / 9;
+    return new Temperature(temperatureInCelsius);
   }
 }
