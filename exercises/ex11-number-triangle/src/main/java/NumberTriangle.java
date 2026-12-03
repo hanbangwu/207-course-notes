@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -103,13 +104,16 @@ public class NumberTriangle {
    * @return the root value at the location indicated by path
    */
   public int retrieve(String path) {
-    // TODO: walk the path one character at a time, starting from this object.
-    //       For each character, move to the left child (if it is 'l') or the
-    //       right child (if it is 'r'). When the path runs out, return the root
-    //       value of wherever you ended up. An empty path means "stay here".
-    //       Hint: String#charAt(int) and String#length() are all you need for the
-    //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    NumberTriangle cur = this;
+    for (int i = 0; i < path.length(); i++) {
+      char action = path.charAt(i);
+      if (action == 'l') {
+        cur = cur.left;
+      } else if (action == 'r') {
+        cur = cur.right;
+      }
+    }
+    return cur.root;
   }
 
   /**
@@ -175,16 +179,26 @@ public class NumberTriangle {
     NumberTriangle top = null;
 
     String line = br.readLine();
+    ArrayList<NumberTriangle> prevLine = new ArrayList();
     while (line != null) {
+      String[] parts = line.split(" ");
 
-      // Remove this line when you are done; it is here so that the starter code
-      // prints the contents of the file when you run it.
-      System.out.println(line);
+      ArrayList<NumberTriangle> cur = new ArrayList();
 
-      // TODO: process the line. Splitting it on spaces gives you the numbers in
-      //       this row; make a NumberTriangle for each one, then wire this row up
-      //       as the children of the previous row. Remember the aliasing: the
-      //       right child of one node is the left child of the next node over.
+      for (String part : parts) {
+        cur.add(new NumberTriangle(Integer.parseInt(part)));
+      }
+
+      if (prevLine.size() == 0) {
+        top = cur.get(0);
+      }
+
+      for (int i = 0; i < prevLine.size(); i++) {
+        prevLine.get(i).left = cur.get(i);
+        prevLine.get(i).right = cur.get(i + 1);
+      }
+
+      prevLine = cur;
 
       // read the next line
       line = br.readLine();
