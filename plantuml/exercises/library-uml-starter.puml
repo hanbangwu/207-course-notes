@@ -20,6 +20,10 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
+interface Borrowable {
+  + getLoanPeriod() : int
+}
+
 abstract class Item {
   - title : String
   - catalogueNumber : String
@@ -52,5 +56,7 @@ Item <|-- Book
 Item <|-- DVD
 Member --> "*" Hold
 Hold --> Item
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 @enduml
